@@ -1,0 +1,20 @@
+[Unit]
+Description=NVDA Stock Price Tracker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nvda-tracker
+Group=nvda-tracker
+ExecStart=/usr/local/bin/nvda_tracker.py
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=nvda-tracker
+StateDirectory=nvda-tracker
+Environment="PYTHONUNBUFFERED=1"
+Restart=on-failure
+RestartSec=15s
+
+[Install]
+WantedBy=multi-user.target
